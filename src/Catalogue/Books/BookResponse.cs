@@ -10,7 +10,10 @@ public sealed record BookResponse(Guid Id, string Title, string Price, string Pr
     public static BookResponse From(Book book) => new(
         book.Id,
         book.Title,
-        "R$ " + Math.Round(book.Price, 2, MidpointRounding.AwayFromZero).ToString("N2", PtBr),
-        "R$ " + Math.Round(book.Price * PromotionFactor, 2, MidpointRounding.AwayFromZero).ToString("N2", PtBr),
+        Brl(book.Price),
+        Brl(book.Price * PromotionFactor),
         book.Year);
+
+    private static string Brl(decimal amount) =>
+        "R$ " + Math.Round(amount, 2, MidpointRounding.AwayFromZero).ToString("N2", PtBr);
 }
